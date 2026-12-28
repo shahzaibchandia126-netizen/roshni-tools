@@ -1,0 +1,31 @@
+name: Waqt Button Lagao
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/waqt.yml'
+permissions:
+  contents: write
+jobs:
+  lagao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Do line dalo
+        run: |
+          python3 - << 'PY'
+          p='app/src/main/java/com/roshni/tools/MainActivity.kt'
+          s=open(p).read()
+          if 'Waqt.waqt()' not in s:
+              lines=s.split('\n')
+              lines.insert(29,'btn("Waqt aur tareekh sunen"){say(Waqt.waqt())}')
+              lines.insert(30,'btn("Torch on band karen"){say(Waqt.torch(this))}')
+              open(p,'w').write('\n'.join(lines))
+          PY
+      - name: Save karo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Waqt aur torch button"
+          git push
