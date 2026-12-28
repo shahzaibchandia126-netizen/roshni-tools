@@ -1,0 +1,26 @@
+name: APK Download Link 2
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: APK banao
+        run: |
+          gradle assembleDebug
+          cp $(find app/build/outputs/apk -name '*.apk' | head -1) roshni.apk
+      - name: Download link par lagao
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest roshni.apk --title "Roshni Tools" --notes "Taza APK"
