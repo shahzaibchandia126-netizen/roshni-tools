@@ -27,6 +27,8 @@ class MainActivity:Activity(),TextToSpeech.OnInitListener{
   btn("Bol kar call karen"){listen(2,"Naam ya number bolen")}
   btn("Battery sunen"){val bm=getSystemService(BATTERY_SERVICE)as android.os.BatteryManager
    say("Battery "+bm.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)+" feesad hai")}
+btn("Waqt aur tareekh sunen"){say(Waqt.waqt())}
+btn("Torch on band karen"){say(Waqt.torch(this))}
   setContentView(lay)}
  fun listen(code:Int,prompt:String){say(prompt)
   val i=Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
